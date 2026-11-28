@@ -10,6 +10,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [v0.1.0] - 2026-11-28
+
+### Added
+- Register the `mod_access_pb3` Reloader in the shipped `conf/conf-agent.toml`: the access log header whitelist config (`mod_access_pb.data`) is fetched from `/inner-api/v1/configs/mod-access-pb` and hot reloaded via `/reload/mod_access_pb3`, completing the access-log delivery chain (ai-gateway-api -> conf-agent -> BFE, bfenetworks/bfe#1506).
+
+### Notes
+- Configuration-only release: no Go code changes since v0.0.8. Reloaders are map-driven, so enabling the new one means merging the shipped `conf/conf-agent.toml` into the deployment config; existing Reloaders are unaffected.
+
+
 ## [v0.0.8] - 2026-10-20
 
 ### Added
@@ -71,6 +80,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - Initial released version
 
+[v0.1.0]: https://github.com/rainway-ai-gateway/conf-agent/compare/v0.0.8...v0.1.0
 [v0.0.8]: https://github.com/rainway-ai-gateway/conf-agent/compare/v0.0.7...v0.0.8
 [v0.0.7]: https://github.com/rainway-ai-gateway/conf-agent/compare/v0.0.6...v0.0.7
 [v0.0.6]: https://github.com/bfenetworks/conf-agent/compare/v0.0.5...v0.0.6
